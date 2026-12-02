@@ -1,0 +1,20 @@
+MÚSICA — 2026-12-02
+Faixa embutida: Christmas Jazz — Diego Nava (Mixkit, licença Mixkit: uso comercial livre, sem necessidade de atribuição).
+Fonte do arquivo: https://assets.mixkit.co/music/503/503.mp3 (baixado e validado com ffprobe: mp3 44.1 kHz estéreo, 94.1 s).
+Como confirmou que está em alta (pesquisa ao vivo em 02/12/2026):
+- Semana 02–10/12/2026 — SocialPilot: o som de marca nº 1 da semana é "Deck The Halls (Jazz)" (Global Genius), estágio Peak, usado por contas de marcas reais. Outros em alta: Holiday Bells — Scott Dugdale (2,6 Mi de Reels, +14,3 mil/24 h), Snowman — Sia.
+- Kabo (02/12): Holiday Bells 2,6 Mi Reels; Snowman 788 mil Reels.
+- Página de áudio do Instagram: Holiday Bells ~2,5 Mi de Reels.
+- A tendência da semana no Instagram é o clima natalino em arranjo de jazz — foi esse o molde escolhido.
+Por que combina com o tema: jazz natalino tem groove claro e progressão constante, que sustenta a rolagem contínua do site e dá batidas marcadas para os cartões; dezembro é a estação natural do som.
+Observação honesta: a faixa nº 1 exata (Global Genius) não pode ser baixada como arquivo (biblioteca licenciada/acesso por conta). O arquivo embutido é uma faixa royalty-free da mesma família (jazz natalino), baixada, validada com ffprobe e mixada no MP4 — nunca vídeo mudo.
+MAPA DE BATIDAS (onsets detectados no arquivo por fluxo espectral):
+ onsets da faixa completa: 1.92, 3.56, 4.01, 4.41, 6.17, 7.01, 7.50, 7.91, 8.32, 8.75, 9.65, 13.98, 14.86, 15.24, 15.66, 17.47, 17.91, 18.79, 19.15, 19.85, 20.49, 20.93, 21.35, 21.78, 23.56, 24.43, 24.81, 27.05, 27.45, 28.11, 29.65, 31.38, 32.25, 33.09, 33.95, 34.84, 35.71, 37.48, 38.29, 40.08, 41.76, 42.64, 43.56, 45.30, 45.72, 46.15, 47.69, 48.34, 48.72, 49.22, 49.62, 50.04, 51.39, 52.26, 52.64, 53.09, 54.44, 55.33, 55.69, 57.48, 57.88, 58.21, 59.18, 60.08, 60.53, 60.89, 61.78, 62.23, 62.64, 63.51, 64.09, 64.47, 64.81, 65.17, 65.50, 65.85, 67.02, 67.70, 68.19, 68.75, 69.20, 69.63, 70.47, 71.37, 73.13, 73.55, 74.43, 74.82, 75.45, 76.17, 76.58, 77.00, 77.44, 77.87, 79.22, 79.62, 80.06, 80.92, 81.34, 81.82, 82.25, 82.64, 83.06, 83.39, 83.95, 84.39, 84.81, 85.30, 86.17, 86.53, 87.02
+Trecho usado no Reel: faixa de 12.0 s a 37.2 s (25 s), com loudness normalizado (-14 LUFS, TP -1.0).
+CORTES (regra da seta única — cada corte cai numa batida marcada; nem toda batida virou corte):
+- 1.978 s (onset 13.98) — cartão 1: "INP mede o tempo entre o seu clique e a próxima imagem na tela."
+- 5.914 s (onset 17.91) — cartão 2: "Acima de 200 ms o site já parece travado — e o visitante sai."
+- 12.811 s (onset 24.81) — cartão 3: "A causa mais comum: JavaScript pesado bloqueando a thread principal."
+- 17.652 s (onset 29.65) — cartão 4: "Na GLMstore a resposta é medida de verdade — não chute."
+- 22.842 s (onset 34.84) — cartão final com scrim opaco + marca + CTA neutro.
+Batidas deixadas passar (exemplos): 2.86, 3.24, 3.66, 5.47, 6.79, 7.15, 7.85, 8.49, 8.93, 9.35, 9.78, 11.56, 12.43, 15.05, 15.45, 16.11, 19.38, 20.25, 21.09, 21.95, 23.71 (no reel) — aproximadamente 20 onsets proposta, 5 usados.
