@@ -13,5 +13,9 @@
 - **Hashtags (5):** #usabilidade #mobilefirst #webdesign #desenvolvimentoweb #marketingdigital — medição ao vivo FALHOU em 02/12/2026 (pesquisa de hashtags do Instagram exige login; sem sessão disponível). Usado o banco de reserva do cron (todas acima de 10 mil publicações), composição 2 nicho (#usabilidade, #mobilefirst) + 3 categoria média (#webdesign, #desenvolvimentoweb, #marketingdigital). Nenhuma repetição em relação ao post de 27/11 (#corewebvitals #cls #desempenho #webperformance #seo).
 - **Legenda:** 5 blocos (gancho, curiosidade técnica, autoridade, CTA duplo salve + contato neutro, assinatura) em texto puro, menção @agencia_glmstore.
 - **Publicação:** 100% pelo cron (POST_IG_USER_MEDIA → PUBLISH → GET_IG_MEDIA). Sem Notion, sem Calendar, sem tarefa para o Gui.
-- **Entrega no Telegram:** permalink + faixa + hashtags + link raw.
+- **Publicado em:** 2026-12-02 20:4x (BR) pelo cron, 100% automático — container FINISHED em 12,7 s.
+- **PERMALINK:** https://www.instagram.com/reel/Dgdbw-_t1cr/ (ig_media_id 18027669176945172, is_shared_to_feed true, legenda conferida pelo IG com acentos corretos).
+- **MP4 no raw:** https://raw.githubusercontent.com/guimotoyama/GLMstore-Social-CORDIS/main/2026-12-02-inp-click-que-demora/reel.mp4 (md5 conferido: 9e240ec0704d329c8a7f37e16df3a36f).
+- **Commit:** repositório GLMstore-Social-CORDIS, pasta 2026-12-02-inp-click-que-demora/ (reel.mp4, capa.png, legenda.md, musica.txt, reel.html, LAST-post.md).
+- **Observação de processo:** o primeiro container (17940295074409308) foi criado com legenda sem acentos por falha de codificação do cron e NÃO foi publicado; o publicado é o 17940295293409308.
 - **Caminhos:** reels e artefatos em cache/scratch/instagram/pending/final/2026-12-02-inp-click-que-demora/ (master CRF 18 + versão de upload CRF 28 + capa + HTML); cópia durável no repositório GLMstore-Social-CORDIS.
