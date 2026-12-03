@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GLM CORDIS — Reel 03/12/2026 — rolagem mobile</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:#0f0f0f; }
+  body { font-family:'Inter',sans-serif; color:#d2d2d2; }
+  #scene { position:absolute; inset:0; }
+  #glow { position:absolute; inset:0; background:
+      radial-gradient(900px 1400px at 50% 46%, rgba(202,62,71,.16), rgba(15,15,15,0) 70%),
+      radial-gradient(1400px 900px at 88% 8%, rgba(242,229,228,.10), rgba(15,15,15,0) 62%);
+    }
+  #grain { position:absolute; inset:0; opacity:.05; mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
+
+  #topBand { position:absolute; left:70px; right:70px; top:120px; text-align:left; }
+  #kicker { font-family:'B612 Mono',monospace; font-size:26px; letter-spacing:.34em; color:#f2e5e4; text-transform:uppercase; opacity:.85; }
+  #headline { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:78px; line-height:1.02; color:#f5eded; letter-spacing:-.015em; margin-top:18px; }
+  #headline em { font-style:normal; color:#ca3e47; }
+  #subline { font-family:'B612 Mono',monospace; font-size:26px; letter-spacing:.06em; color:#a9a9a9; margin-top:16px; }
+
+  #devWrap { position:absolute; left:0; right:0; top:520px; height:1100px; perspective:2200px; }
+  #phone { position:absolute; left:50%; top:0; width:496px; height:1060px; margin-left:-248px; transform-style:preserve-3d; }
+  #screen { position:absolute; left:0; top:0; width:496px; height:1060px; border-radius:44px;
+      overflow:hidden; background:#000; box-shadow:0 0 0 3px #262626, 0 60px 120px rgba(0,0,0,.65); }
+  #screen video { width:100%; height:100%; object-fit:fill; display:block; }
+  #notch { position:absolute; left:50%; top:16px; width:132px; height:26px; margin-left:-66px; border-radius:14px; background:#0b0b0b; z-index:3; }
+  #refl { position:absolute; left:0; top:0; width:496px; height:1060px; border-radius:44px; z-index:2;
+      background:linear-gradient(105deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 62%, rgba(255,255,255,.05) 100%);
+      pointer-events:none; }
+  #spill { position:absolute; left:50%; top:40px; width:820px; height:980px; margin-left:-410px; z-index:-1;
+      background:radial-gradient(closest-side, rgba(202,62,71,.34), rgba(202,62,71,0) 72%); filter:blur(30px); }
+  #shadow { position:absolute; left:50%; top:1054px; width:620px; height:60px; margin-left:-310px;
+      background:radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0) 70%); }
+
+  .band { position:absolute; left:70px; right:70px; opacity:0; }
+  .card { display:flex; align-items:flex-start; gap:20px; }
+  .k { font-family:'B612 Mono',monospace; font-size:24px; letter-spacing:.22em; color:#ca3e47; padding-top:8px; }
+  .txt { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:44px; line-height:1.16; color:#f2e5e4; }
+  .txt2 { font-family:'Inter',sans-serif; font-size:26px; line-height:1.32; color:#9a9a9a; margin-top:10px; }
+  #b2,#b3,#b4,#b5 { top:1650px; }
+
+  #scrim { position:absolute; inset:0; background:#0f0f0f; opacity:0; }
+  #end { position:absolute; left:70px; right:70px; top:600px; opacity:0; }
+  #endLogo { height:66px; opacity:.95; }
+  #endTitle { font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:66px; line-height:1.04; color:#f5eded; margin-top:26px; letter-spacing:-.012em; }
+  #endSub { font-family:'Inter',sans-serif; font-size:27px; line-height:1.35; color:#a9a9a9; margin-top:18px; }
+  #endCta { display:inline-block; margin-top:30px; padding:18px 34px; border:1.5px solid #ca3e47; border-radius:999px;
+      font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:30px; color:#f5eded; }
+  #endTag { font-family:'B612 Mono',monospace; font-size:24px; letter-spacing:.18em; color:#8b8b8b; margin-top:26px; text-transform:uppercase; }
+
+  #botBrand { position:absolute; left:70px; right:70px; bottom:118px; display:flex; align-items:center; gap:16px; opacity:0; }
+  #botMark { width:34px; height:34px; }
+  #botTxt { font-family:'B612 Mono',monospace; font-size:24px; letter-spacing:.24em; color:#cfcfcf; text-transform:uppercase; }
+  #bar { position:absolute; left:70px; right:70px; bottom:70px; height:5px; border-radius:3px; background:rgba(210,210,210,.16); overflow:hidden; }
+  #barFill { height:100%; width:0%; background:#ca3e47; }
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="glow"></div><div id="grain"></div>
+
+  <div id="devWrap">
+    <div id="phone">
+      <div id="spill"></div>
+      <div id="screen">
+        <video id="v" src="site.mp4" preload="auto" muted playsinline></video>
+        <div id="notch"></div>
+        <div id="refl"></div>
+      </div>
+      <div id="shadow"></div>
+    </div>
+  </div>
+
+  <div id="topBand">
+    <div id="kicker">GLM CORDIS · CONVERSAO MOBILE</div>
+    <div id="headline">3 segundos.<br><em>Depois ele sai.</em></div>
+    <div id="subline">No celular, ninguem le: escaneia.</div>
+  </div>
+
+  <div class="band" id="b2"><div class="card"><div class="k">01</div><div><div class="txt">A primeira tela e o site inteiro</div><div class="txt2">Nao existe "mais embaixo" pra quem decide em 3 s.</div></div></div></div>
+  <div class="band" id="b3"><div class="card"><div class="k">02</div><div><div class="txt">O olho vai para o maior bloco</div><div class="txt2">Se for o seu menu fechado, ele toca e sai.</div></div></div></div>
+  <div class="band" id="b4"><div class="card"><div class="k">03</div><div><div class="txt">Uma acao por tela</div><div class="txt2">Agendar. Nao seis botoes disputando o mesmo toque.</div></div></div></div>
+  <div class="band" id="b5"><div class="card"><div class="k">04</div><div><div class="txt">Texto grande, uma ideia so</div><div class="txt2">Fonte pequena e tres frases = escaneamento zero.</div></div></div></div>
+
+  <div id="scrim"></div>
+  <div id="end">
+    <img id="endLogo" src="logo-glm.png" alt="GLMstore">
+    <div id="endTitle">Sua home ainda cabe<br>no celular de 2026?</div>
+    <div id="endSub">A gente desenha a presenca digital da sua marca para a tela que o cliente usa de verdade — rapida, clara e no ar.</div>
+    <div id="endCta">Fale com a gente</div>
+    <div id="endTag">Cuidamos da sua presenca digital com autoridade</div>
+  </div>
+
+  <div id="botBrand"><img id="botMark" src="logo-glm.png" alt=""><div id="botTxt">GLMSTORE · @agencia_glmstore</div></div>
+  <div id="bar"><div id="barFill"></div></div>
+</div>
+
+<script>
+const DUR = 25, FPS = 25;
+const CUTS = [5.10, 9.08, 12.88, 16.47, 20.17];
+const el = id => document.getElementById(id);
+
+window.renderFrame = function (t) {
+  const v = el('v');
+  const target = Math.min(DUR, Math.max(0, t));
+  if (Math.abs(v.currentTime - target) > 0.004) v.currentTime = target;
+
+  const intro = Math.min(1, t / 3.2);
+  const easeIn = 1 - Math.pow(1 - intro, 3);
+  const mid = 1 - 0.035 * Math.sin(Math.PI * Math.min(1, t / DUR));
+  const endShrink = t > 21.5 ? 1 - 0.05 * Math.min(1, (t - 21.5) / 3.5) : 1;
+  const scale = (0.86 + 0.14 * easeIn) * mid * endShrink;
+  const rot = (9 - 7 * easeIn) * (t > 21.5 ? 1 - 0.5 * Math.min(1, (t - 21.5) / 3.5) : 1);
+  const push = 40 * (1 - easeIn);
+  el('phone').style.transform =
+    'translateY(' + push.toFixed(1) + 'px) scale(' + scale.toFixed(4) + ') rotateX(' + rot.toFixed(2) + 'deg) rotateY(' + (3.5 - 3 * easeIn).toFixed(2) + 'deg)';
+
+  const topOut = t > 20.9 ? Math.max(0, 1 - (t - 20.9) / 0.6) : 1;
+  const topIn = Math.min(1, t / 0.7);
+  el('topBand').style.opacity = (topIn * topOut).toFixed(3);
+
+  const bands = ['b2', 'b3', 'b4', 'b5'];
+  for (let i = 0; i < bands.length; i++) {
+    const s = CUTS[i + 1];
+    const endOut = CUTS[i + 2] !== undefined ? CUTS[i + 2] : (20.17 + 4.7);
+    const a = Math.min(1, Math.max(0, (t - s - 0.10) / 0.45));
+    let o = 1;
+    if (t > endOut) o = Math.max(0, 1 - (t - endOut) / 0.35);
+    if (i === bands.length - 1 && t > 20.9) o = Math.min(o, Math.max(0, 1 - (t - 20.9) / 0.5));
+    el(bands[i]).style.opacity = (a * o).toFixed(3);
+    el(bands[i]).style.transform = 'translateY(' + (26 * (1 - a)).toFixed(1) + 'px)';
+  }
+
+  const scrimA = t > 21.2 ? Math.min(1, (t - 21.2) / 0.8) : 0;
+  el('scrim').style.opacity = scrimA.toFixed(3);
+  const endA = t > 22.1 ? Math.min(1, (t - 22.1) / 0.9) : 0;
+  el('end').style.opacity = endA.toFixed(3);
+  el('end').style.transform = 'translateY(' + (30 * (1 - endA)).toFixed(1) + 'px)';
+
+  const botA = Math.min(1, Math.max(0, (t - 2.2) / 0.8)) * (t > 21.5 ? Math.max(0, 1 - (t - 21.5) / 0.8) : 1);
+  el('botBrand').style.opacity = botA.toFixed(3);
+  el('barFill').style.width = (Math.min(1, t / DUR) * 100).toFixed(2) + '%';
+};
+</script>
+</body>
+</html>
