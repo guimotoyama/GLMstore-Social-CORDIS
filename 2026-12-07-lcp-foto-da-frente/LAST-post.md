@@ -9,3 +9,4 @@ HASHTAGS (medição ao vivo indisponível no dia — banco de reserva, todas aci
   #webperformance (nicho), #corewebvitals (nicho), #desenvolvimentoweb (média), #seo (média), #webdesign (média)
 DURAÇÃO: 25.08 s · 1080x1920 · 25 fps · H.264 + AAC · com música embutida
 TAMANHO: 1,78 MB
+PUBLICADO: https://www.instagram.com/reel/DgqaHdkgXX-/ (media id 17922719211465846)
