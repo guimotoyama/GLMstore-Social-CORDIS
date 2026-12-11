@@ -1,0 +1,29 @@
+FAIXA: "Santa Baby" — Gwen Stefani
+
+EM ALTA: pesquisa de áudios em alta para Reels (FypSpy/Virlo, 10–11/12/2026) — "Santa Baby" entre as mais usadas (#1 FypSpy, 174 criadores). Registro feito pelo cron.
+
+POR QUE COMBINA: swing natalino com batida forte e regular — dá ritmo para a rolagem da landing page sem competir com a mensagem; dezembro pede tom acolhedor.
+
+DOWNLOAD: yt-dlp "ytsearch1:Gwen Stefani Santa Baby official audio" → faixa.mp3 (5.491.053 bytes).
+
+VALIDAÇÃO EM DUAS MEDIÇÕES (antes de qualquer edição):
+- ffprobe: mp3, 48.000 Hz, estéreo, 174,277375 s
+- volumedetect: mean −10,7 dB / max 0,0 dB (não é silêncio; max > -60 dB)
+
+BPM: 92,3 (grade ~0,65 s)
+
+PICOS FORTES (onsets.py, grade40 ≥1,32 s): 1,07 · 2,39 · 3,72 · 5,04 · 6,36 · 7,69 · 8,99 · 10,31 · 11,22 · 12,28 · 13,51 · 14,44 · 15,58 · 16,9 · 18,23 · 19,53 · 20,62 · 21,52 · 22,85 · 23,82
+
+TRILHA NO VÍDEO: -ss 1,07 (o vídeo entra com a trilha no primeiro pico forte) até 23,5667 s.
+
+CORTES USADOS (seta única — toda corte cai numa batida):
+- 3,72 s (f111,6) → SHOT1 = 112f (atraso 0,013 s)
+- 8,99 s (f269,7) → fim do SHOT2 em f271 (atraso 0,043 s)
+- 16,90 s (f507) → fim do SHOT3 (exato)
+
+BATIDAS DEIXADAS PASSAR: 6,36 · 10,31 · 12,28 · 13,51 · 14,44 · 15,58 · 18,23 · 19,53 · 20,62 · 21,52 · 22,85 · 23,82
+
+MIX: loudnorm I=-16 TP=-1.5; afade in 0,15 s / out 1,47 s; AAC 160 k (arquivo completo) e 96 k (arquivo de publicação).
+MP4 FINAL: h264 + aac 48 kHz estéreo, 23,5667 s, mean −16,7 dB / max −3,0 dB (completo) e mean −16,8 dB / max 0,0 dB (publicação) — áudio embutido confirmado no ffprobe (stream soun) e no volumedetect.
+
+PUBLICAÇÃO: áudio vai embutido no MP4. Não foi localizado audio_id da faixa no catálogo do Instagram nesta execução (página de áudio exige login); o MP4 publica com a faixa mixada.
